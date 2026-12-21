@@ -38,7 +38,7 @@ jobs:
           app=mobile/.build/ios/products/Debug-iphoneos/CageMobile.app
           test -f "$app/Info.plist"
           test -x "$app/CageMobile"
-          lipo -verify_arch arm64 "$app/CageMobile"
+          lipo "$app/CageMobile" -verify_arch arm64
 
           staging=$(mktemp -d)
           mkdir -p "$staging/Payload" dist
